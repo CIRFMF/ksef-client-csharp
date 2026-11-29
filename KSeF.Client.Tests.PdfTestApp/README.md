@@ -48,7 +48,7 @@ npm run build
 Podczas uruchamiania aplikacji testowej:
 
 ```bash
-dotnet run --framework net10.0  # lub net8.0, net9.0
+dotnet run --framework net10.0  # lub net8.0, net9.0, net11.0
 ```
 
 projekt automatycznie wykona instalację i build submodułu
@@ -97,7 +97,7 @@ node generate-pdf-wrapper.mjs invoice faktura.xml output.pdf '{\"nrKSeF\":\"123-
 Wygodny wrapper dla projektów .NET, który wewnętrznie wywołuje Node.js wrapper.
 
 > **Uwaga:** Projekt wspiera .NET 8.0, 9.0 i 10.0. 
-Jeśli potrzebujesz wybrać konkretną wersję, dodaj `--framework net10.0` (lub `net8.0`, `net9.0`) po `dotnet run`.
+Jeśli potrzebujesz wybrać konkretną wersję, dodaj `--framework net10.0` (lub `net8.0`, `net9.0`, `net11.0`) po `dotnet run`.
 
 #### Składnia
 

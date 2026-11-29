@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net48;net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net48;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<LangVersion>12</LangVersion>
 		<ImplicitUsings Condition="'$(TargetFramework)' != 'net48'">enable</ImplicitUsings>
 		<Nullable Condition="'$(TargetFramework)' != 'net48'">enable</Nullable>
@@ -53,6 +53,11 @@
 
 	<!-- NET 10 -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
+	</ItemGroup>
+
+	<!-- NET 11 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
 		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
 	</ItemGroup>
 

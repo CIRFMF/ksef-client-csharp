@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<ImplicitUsings Condition="'$(TargetFramework)' != 'netstandard2.0'">enable</ImplicitUsings>
 		<Nullable Condition="'$(TargetFramework)' != 'netstandard2.0'">enable</Nullable>
 		<IsPackable>true</IsPackable>
@@ -104,6 +104,24 @@
 		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
 	</ItemGroup>
 
+	<!-- NET 11 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Maui.Graphics" Version="10.0.120" />
+		<PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="10.0.120" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.155.0" />
+		<!-- Core dependencies -->
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.14" />
+		<PackageReference Include="System.Memory.Data" Version="10.0.14" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<AdditionalFiles Include="Resources/**/*.resx" />
 	</ItemGroup>
@@ -117,7 +135,7 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/CIRFMF/ksef-client-csharp</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/CIRFMF/ksef-client-csharp</PackageProjectUrl>
-		<PackageDescription>A .NET library that simplifies integration with the Polish National e-Invoicing System (KSeF). The netstandard2.0 target requires .NET Framework 4.7.2+ on Windows. For cross-platform support (Linux, macOS), use the net8.0/net9.0/net10.0 targets.</PackageDescription>
+		<PackageDescription>A .NET library that simplifies integration with the Polish National e-Invoicing System (KSeF). The netstandard2.0 target requires .NET Framework 4.7.2+ on Windows. For cross-platform support (Linux, macOS), use the net8.0/net9.0/net10.0/net11.0 targets.</PackageDescription>
 		<PackageTags>ksef; e-invoicing; polish; dotnet; integration; invoices</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
