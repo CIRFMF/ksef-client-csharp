@@ -739,6 +739,7 @@ public class CryptographyService : ICryptographyService, IDisposable
             AddRdn("2.5.4.4", certificateInfo.Surname, UniversalTagNumber.UTF8String);
             AddRdn("2.5.4.42", certificateInfo.GivenName, UniversalTagNumber.UTF8String);
             AddRdn("2.5.4.10", certificateInfo.OrganizationName, UniversalTagNumber.UTF8String);
+            AddRdn("2.5.4.11", certificateInfo.OrganizationalUnitName, UniversalTagNumber.UTF8String);
             AddRdn("2.5.4.97", certificateInfo.OrganizationIdentifier, UniversalTagNumber.UTF8String);
             AddRdn("2.5.4.6", certificateInfo.CountryName, UniversalTagNumber.PrintableString);
             AddRdn("2.5.4.5", certificateInfo.SerialNumber, UniversalTagNumber.PrintableString);

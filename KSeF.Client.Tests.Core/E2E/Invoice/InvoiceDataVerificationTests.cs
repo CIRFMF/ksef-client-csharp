@@ -16,9 +16,9 @@ namespace KSeF.Client.Tests.Core.E2E.Invoice
 
         private static readonly string expectedSellerName = "Elektrownia S.A.";
         private static readonly string expectedCurrency = "PLN";
-        private static readonly decimal expectedVatAmount = (decimal)10.03;
-        private static readonly decimal expectedGrossAmount = (decimal)53.63;
-        private static readonly decimal expectedNetAmount = (decimal)43.6;
+        private static readonly decimal expectedVatAmount = 10.03m;
+        private static readonly decimal expectedGrossAmount = 53.63m;
+        private static readonly decimal expectedNetAmount = 43.6m;
         private static readonly KSeF.Client.Core.Models.Invoices.InvoicingMode expectedInvoicingMode = KSeF.Client.Core.Models.Invoices.InvoicingMode.Offline;
 
         /// <summary>

@@ -33,6 +33,18 @@ namespace KSeF.Client.Core.Interfaces.Clients
         Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Zwraca dane wymagane do przygotowania wniosku certyfikacyjnego dla wskazanego kontekstu.
+        /// </summary>
+        /// <param name="accessToken">Access token</param>
+        /// <param name="contextIdentifierType">Typ identyfikatora kontekstu.</param>
+        /// <param name="contextIdentifierValue">Wartość identyfikatora kontekstu.</param>
+        /// <param name="cancellationToken">Cancellation token</param>
+        /// <returns><see cref="CertificateEnrollmentsInfoResponse"/></returns>
+        /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
+        /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
+        Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue, CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Przyjmuje wniosek certyfikacyjny i rozpoczyna jego przetwarzanie.
         /// </summary>
         /// <param name="requestPayload"><see cref="SendCertificateEnrollmentRequest"/></param>

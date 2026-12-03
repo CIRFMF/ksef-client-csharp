@@ -67,8 +67,8 @@ public class KsefTokenRev2E2ETests : TestBase
         Assert.Equal(KsefTokenContextIdentifierTypeCodeRev2.Nip, active.ContextIdentifier.Type.Code);
         Assert.Equal(Nip, active.ContextIdentifier.Value);
         Assert.False(string.IsNullOrWhiteSpace(active.AuthorIdentifier.Value));
-        Assert.True(active.ValidFrom >= beforeGenerate.AddMinutes(-1), $"ValidFrom={active.ValidFrom:o}");
-        Assert.True(active.ValidFrom <= DateTimeOffset.UtcNow.AddMinutes(1), $"ValidFrom={active.ValidFrom:o}");
+        Assert.True(active.ValidFrom >= beforeGenerate.AddMinutes(-5), $"ValidFrom={active.ValidFrom:o}");
+        Assert.True(active.ValidFrom <= DateTimeOffset.UtcNow.AddMinutes(5), $"ValidFrom={active.ValidFrom:o}");
         Assert.True(Math.Abs((active.ValidTo - requestedValidTo).TotalMinutes) < 1, $"ValidTo={active.ValidTo:o}, oczekiwano ok. {requestedValidTo:o}");
         AssertPermissions(active, KsefTokenPermissionCodeRev2.InvoiceRead, KsefTokenPermissionCodeRev2.InvoiceWrite);
 

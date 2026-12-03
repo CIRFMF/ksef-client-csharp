@@ -10,5 +10,6 @@ namespace KSeF.Client.Core.Models.Certificates
         public string UniqueIdentifier { get; set; }
         public string OrganizationName { get; set; }
         public string OrganizationIdentifier { get; set; }
+        public string OrganizationalUnitName { get; set; }
     }
 }

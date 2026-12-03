@@ -22,7 +22,6 @@ namespace KSeF.Client.Core.Interfaces.Clients
         /// <returns><see cref="KsefTokenResponse"/></returns>
         /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
         /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
-        [Obsolete("Operacja POST /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GenerateKsefTokenRev2Async.")]
         Task<KsefTokenResponse> GenerateKsefTokenAsync(KsefTokenRequest requestPayload, string accessToken, CancellationToken cancellationToken = default);
 
         /// <summary>
@@ -39,7 +38,6 @@ namespace KSeF.Client.Core.Interfaces.Clients
         /// <returns><see cref="QueryKsefTokensResponse"/></returns>
         /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
         /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
-        [Obsolete("Operacja GET /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj QueryKsefTokensRev2Async.")]
         Task<QueryKsefTokensResponse> QueryKsefTokensAsync(
         string accessToken,
         ICollection<AuthenticationKsefTokenStatus> statuses = null,
@@ -59,7 +57,6 @@ namespace KSeF.Client.Core.Interfaces.Clients
         /// <returns><see cref="AuthenticationKsefToken"/></returns>
         /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
         /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
-        [Obsolete("Operacja GET /tokens/{referenceNumber} jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GetKsefTokenRev2Async.")]
         Task<AuthenticationKsefToken> GetKsefTokenAsync(string tokenReferenceNumber, string accessToken, CancellationToken cancellationToken = default);
 
         /// <summary>
@@ -82,6 +79,19 @@ namespace KSeF.Client.Core.Interfaces.Clients
         /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
         /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
         Task ApproveKsefTokenAsync(string tokenReferenceNumber, string accessToken, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Pobranie danych o limicie tokenów w bieżącym kontekście (GET /tokens/limits).
+        /// Zwraca maksymalną liczbę tokenów oraz liczbę tokenów, które można jeszcze wygenerować.
+        /// Wymagane jedno z uprawnień: <c>CredentialsManage</c>, <c>CredentialsRead</c>.
+        /// </summary>
+        /// <param name="accessToken">Access token.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns><see cref="KsefTokenLimitsResponse"/></returns>
+        /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
+        /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
+        /// <exception cref="KsefApiException">Brak wymaganych uprawnień. (403 Forbidden)</exception>
+        Task<KsefTokenLimitsResponse> GetKsefTokenLimitsAsync(string accessToken, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generuje nowy token KSeF o określonym okresie ważności (POST /tokens/rev2).

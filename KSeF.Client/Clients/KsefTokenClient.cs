@@ -14,7 +14,6 @@ namespace KSeF.Client.Clients;
 public class KsefTokenClient(IRestClient restClient, IRouteBuilder routeBuilder) : ClientBase(restClient, routeBuilder), IKsefTokenClient
 {
     /// <inheritdoc />
-    [Obsolete("Operacja POST /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GenerateKsefTokenRev2Async.")]
     public Task<KsefTokenResponse> GenerateKsefTokenAsync(KsefTokenRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNull(requestPayload);
@@ -24,7 +23,6 @@ public class KsefTokenClient(IRestClient restClient, IRouteBuilder routeBuilder)
     }
 
     /// <inheritdoc />
-    [Obsolete("Operacja GET /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj QueryKsefTokensRev2Async.")]
     public Task<QueryKsefTokensResponse> QueryKsefTokensAsync(
         string accessToken,
         ICollection<AuthenticationKsefTokenStatus> statuses = null,
@@ -89,7 +87,6 @@ public class KsefTokenClient(IRestClient restClient, IRouteBuilder routeBuilder)
     }
 
     /// <inheritdoc />
-    [Obsolete("Operacja GET /tokens/{referenceNumber} jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GetKsefTokenRev2Async.")]
     public Task<AuthenticationKsefToken> GetKsefTokenAsync(string tokenReferenceNumber, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNullOrWhiteSpace(tokenReferenceNumber);
@@ -117,6 +114,14 @@ public class KsefTokenClient(IRestClient restClient, IRouteBuilder routeBuilder)
 
         string endpoint = Routes.Tokens.Approve(Uri.EscapeDataString(tokenReferenceNumber));
         return ExecuteAsync(endpoint, HttpMethod.Post, accessToken, cancellationToken);
+    }
+
+    /// <inheritdoc />
+    public Task<KsefTokenLimitsResponse> GetKsefTokenLimitsAsync(string accessToken, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+
+        return ExecuteAsync<KsefTokenLimitsResponse>(Routes.Tokens.Limits, HttpMethod.Get, accessToken, cancellationToken);
     }
 
     /// <inheritdoc />

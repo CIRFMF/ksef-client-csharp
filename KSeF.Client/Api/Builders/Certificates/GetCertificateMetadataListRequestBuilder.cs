@@ -48,6 +48,15 @@ public interface IGetCertificateMetadataListListRequestBuilder
     IGetCertificateMetadataListListRequestBuilder WithCertificateType(CertificateType certificateType);
 
     /// <summary>
+    /// Filtruje wynik po identyfikatorze kontekstu (wartość dopasowywana po prefiksie).
+    /// API wymaga podania typu i wartości razem.
+    /// </summary>
+    /// <param name="contextIdentifierType">Typ identyfikatora kontekstu.</param>
+    /// <param name="contextIdentifierValue">Wartość identyfikatora kontekstu lub jej początek.</param>
+    /// <returns>Ten sam builder, umożliwiający dalsze filtrowanie lub zbudowanie żądania.</returns>
+    IGetCertificateMetadataListListRequestBuilder WithContextIdentifier(CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue);
+
+    /// <summary>
     /// Tworzy finalne żądanie pobrania listy certyfikatów z ustawionymi filtrami.
     /// </summary>
     /// <returns>
@@ -112,6 +121,19 @@ internal class GetCertificateMetadataListRequestBuilderImpl : IGetCertificateMet
     public IGetCertificateMetadataListListRequestBuilder WithCertificateType(CertificateType certificateType)
     {
         _request.Type = certificateType;
+        return this;
+    }
+
+    /// <inheritdoc />
+    public IGetCertificateMetadataListListRequestBuilder WithContextIdentifier(CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue)
+    {
+        if (string.IsNullOrWhiteSpace(contextIdentifierValue))
+        {
+            throw new ArgumentException("Wartość identyfikatora kontekstu nie może być pusta.", nameof(contextIdentifierValue));
+        }
+
+        _request.ContextIdentifierType = contextIdentifierType;
+        _request.ContextIdentifierValue = contextIdentifierValue;
         return this;
     }
 

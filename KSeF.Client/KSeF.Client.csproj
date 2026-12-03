@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<ImplicitUsings Condition="'$(TargetFramework)' != 'netstandard2.0'">enable</ImplicitUsings>
 		<Nullable Condition="'$(TargetFramework)' != 'netstandard2.0'">enable</Nullable>
 		<IsPackable>true</IsPackable>
@@ -16,92 +16,70 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.AspNetCore.Localization" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Localization" Version="2.3.14" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
 		<PackageReference Include="QRCoder" Version="1.8.1" />
-		<PackageReference Include="PolySharp" Version="1.17.0" PrivateAssets="all" />
+		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
+		<PackageReference Include="SkiaSharp" Version="4.157.0" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
 	</ItemGroup>
 
 	<!-- .NET Standard 2.0 / .NET Framework 4.8 dependencies -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
-		<!-- Czysty SkiaSharp bez MAUI — ścieżka NETSTANDARD2_0 w QrCodeService używa wyłącznie typów SkiaSharp -->
-		<PackageReference Include="SkiaSharp" Version="4.155.0" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.155.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.15" />
 
 		<!-- Core dependencies -->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.14" />
-		<PackageReference Include="System.Memory.Data" Version="10.0.14" />
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
+		<PackageReference Include="System.Memory.Data" Version="10.0.15" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" />
 
 		<!-- Polyfill packages for netstandard2.0 -->
-		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.15" />
 		<PackageReference Include="System.Memory" Version="4.6.3" />
-		<PackageReference Include="System.Formats.Asn1" Version="10.0.14" />
-		<PackageReference Include="System.Text.Json" Version="10.0.14" />
+		<PackageReference Include="System.Formats.Asn1" Version="10.0.15" />
+		<PackageReference Include="System.Text.Json" Version="10.0.15" />
 		<PackageReference Include="System.Security.Cryptography.Cng" Version="5.0.0" />
-		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
 	</ItemGroup>
 
-	<!-- NET 8 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
+	<!-- NET 8 / 9 / 10 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Maui.Graphics" Version="10.0.120" />
 		<PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="10.0.120" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.155.0" />
-
 		<!-- Core dependencies -->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.14" />
-		<PackageReference Include="System.Memory.Data" Version="10.0.14" />
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
+		<PackageReference Include="System.Memory.Data" Version="10.0.15" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" />
 	</ItemGroup>
 
-	<!-- NET 9 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Maui.Graphics" Version="10.0.120" />
-		<PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="10.0.120" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.155.0" />
+	<!-- NET 11 -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Maui.Graphics" Version="11.0.10" />
+		<PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="11.0.10" />
 		<!-- Core dependencies -->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.14" />
-		<PackageReference Include="System.Memory.Data" Version="10.0.14" />
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
-	</ItemGroup>
-
-	<!-- NET 10 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Maui.Graphics" Version="10.0.120" />
-		<PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="10.0.120" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.155.0" />
-		<!-- Core dependencies -->
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.14" />
-		<PackageReference Include="System.Memory.Data" Version="10.0.14" />
-		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.0" />
+		<PackageReference Include="System.Memory.Data" Version="11.0.0" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -117,7 +95,7 @@
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/CIRFMF/ksef-client-csharp</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/CIRFMF/ksef-client-csharp</PackageProjectUrl>
-		<PackageDescription>A .NET library that simplifies integration with the Polish National e-Invoicing System (KSeF). The netstandard2.0 target requires .NET Framework 4.7.2+ on Windows. For cross-platform support (Linux, macOS), use the net8.0/net9.0/net10.0 targets.</PackageDescription>
+		<PackageDescription>A .NET library that simplifies integration with the Polish National e-Invoicing System (KSeF). The netstandard2.0 target requires .NET Framework 4.7.2+ on Windows. For cross-platform support (Linux, macOS), use the net8.0/net9.0/net10.0/net11.0 targets.</PackageDescription>
 		<PackageTags>ksef; e-invoicing; polish; dotnet; integration; invoices</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>

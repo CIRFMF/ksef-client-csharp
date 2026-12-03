@@ -490,6 +490,11 @@
             /// Zatwierdzenie tokena wygenerowanego po uwierzytelnieniu tokenem KSeF.
             /// </summary>
             public static string Approve(string referenceNumber) => Prefix + "/" + referenceNumber + "/approve";
+
+            /// <summary>
+            /// Limit tokenów w bieżącym kontekście.
+            /// </summary>
+            public const string Limits = Prefix + "/limits";
         }
 
         /// <summary>
@@ -505,6 +510,29 @@
             public const string Query = Prefix + "/query";
         }
 
+
+        /// <summary>
+        /// Endpointy dotyczące identyfikatorów wewnętrznych.
+        /// </summary>
+        public static class InternalIds
+        {
+            private const string Prefix = "internal-ids";
+
+            /// <summary>
+            /// Utworzenie identyfikatora wewnętrznego.
+            /// </summary>
+            public const string Root = Prefix;
+
+            /// <summary>
+            /// Aktualizacja identyfikatora wewnętrznego.
+            /// </summary>
+            public static string ById(string internalId) => Prefix + "/" + internalId;
+
+            /// <summary>
+            /// Zapytanie o listę identyfikatorów wewnętrznych.
+            /// </summary>
+            public const string Query = Prefix + "/query";
+        }
 
         /// <summary>
         /// Endpointy dotyczące identyfikatorów zbiorczych.

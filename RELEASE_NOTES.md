@@ -1,5 +1,24 @@
 # Rejestr zmian
 
+## Wersja 2.11.0
+### Nowe
+- `ICertificateClient.GetCertificateEnrollmentDataAsync(accessToken, contextIdentifierType, contextIdentifierValue)` (`GET /certificates/enrollments/data`): nowe przeciążenie pobierające dane do wniosku certyfikacyjnego dla wskazanego kontekstu. Dotychczasowa metoda bez kontekstu pozostaje bez zmian.
+- `CertificateEnrollmentsInfoResponse.OrganizationalUnitName`: nazwa jednostki organizacyjnej; `CryptographyService` dodaje ją do CSR jako atrybut OU (`2.5.4.11`).
+- `CertificateMetadataListRequest.ContextIdentifierType` / `ContextIdentifierValue` (`POST /certificates/query`): filtrowanie certyfikatów po identyfikatorze kontekstu (wartość dopasowywana po prefiksie). API wymaga podania obu pól razem; w builderze służy do tego metoda `WithContextIdentifier(contextIdentifierType, contextIdentifierValue)`.
+- `CertificateInfo.ContextIdentifier` (`POST /certificates/query`): identyfikator kontekstu, do którego ograniczony jest certyfikat, zwracany jako nowy model `CertificateContextIdentifier` (`Type` typu `CertificateContextIdentifierType`: `Nip`, `InternalId`, `PeppolId`; `Value`). Dla certyfikatów bez ograniczenia kontekstu pole ma wartość `null`.
+- `IInternalIdsClient` (dostępny również przez `IKSeFClient`): zarządzanie identyfikatorami wewnętrznymi w kontekście NIP:
+  - `CreateInternalIdAsync` (`POST /internal-ids`): utworzenie identyfikatora wewnętrznego,
+  - `UpdateInternalIdAsync` (`POST /internal-ids/{internalId}`): zmiana nazwy jednostki,
+  - `QueryInternalIdsAsync` (`POST /internal-ids/query`): wyszukiwanie po `Id` i `Name` ze stronicowaniem przez `continuationToken`.
+- `IKsefTokenClient.GetKsefTokenLimitsAsync` (`GET /tokens/limits`): pobranie limitu tokenów w bieżącym kontekście (`KsefTokenLimitsResponse`: `Limit`, `Remaining`).
+- `IInvoiceDownloadClient.GetInvoiceWithResponseAsync` (`GET /invoices/ksef/{ksefNumber}`): pobranie faktury wraz z nagłówkami odpowiedzi, zwracające `RestResponse<string>` (treść XML w `Body`). Nagłówki zawierają metadane faktury: skrót (`x-ms-meta-hash`), datę przyjęcia do KSeF (`x-ms-meta-acquisition-date`) oraz datę trwałego zapisu (`x-ms-meta-permanent-storage-date`), bez potrzeby osobnego zapytania o metadane.
+- Dodano `.NET 11` do listy wersji.
+
+### Zmodyfikowane
+- Zaktualizowano wszystkie zależności NuGet do najnowszych stabilnych wersji. `.NET 8` i `.NET 9` używają zależności w wersjach 10.X.X.
+- Usunięto dekorator `[Obsolete]` dla metod `GenerateKsefTokenAsync` (`POST /tokens`), `QueryKsefTokensAsync` (`GET /tokens`) i `GetKsefTokenAsync` (`GET /tokens/{referenceNumber}`),
+  zostanie przywrócone wraz z udostępnieniem endpointów `/tokens/rev2` na produkcji.
+
 ## Wersja 2.10.0
 ### Nowe
 - Obsługa rewizji `rev2` operacji uwierzytelniania:

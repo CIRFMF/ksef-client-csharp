@@ -113,6 +113,7 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<ISearchPermissionClient, SearchPermissionClient>();
         services.AddScoped<ICollectiveIdentifiersClient, CollectiveIdentifiersClient>();
+        services.AddScoped<IInternalIdsClient, InternalIdsClient>();
         services.AddScoped<IKSeFClient, KSeFClient>();
         services.AddScoped<ITestDataClient, TestDataClient>();
         services.AddScoped<IAuthCoordinator, AuthCoordinator>();

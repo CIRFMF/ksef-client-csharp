@@ -1,5 +1,6 @@
 ﻿
 using KSeF.Client.Core.Exceptions;
+using KSeF.Client.Core.Infrastructure.Rest;
 using KSeF.Client.Core.Models;
 using KSeF.Client.Core.Models.Invoices;
 using System;
@@ -23,6 +24,25 @@ namespace KSeF.Client.Core.Interfaces.Clients
         /// <exception> cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
         /// <exception> cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
         Task<string> GetInvoiceAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Pobranie faktury po numerze KSeF wraz z nagłówkami odpowiedzi.
+        /// </summary>
+        /// <remarks>
+        /// Poza treścią XML (<see cref="RestResponse{T}.Body"/>) odpowiedź zawiera nagłówki z metadanymi faktury:
+        /// <list type="bullet">
+        /// <item><see cref="KsefHeaderNames.ContentHash"/> – skrót SHA-256 faktury (Base64),</item>
+        /// <item><see cref="KsefHeaderNames.AcquisitionDate"/> – data przyjęcia faktury do KSeF,</item>
+        /// <item><see cref="KsefHeaderNames.PermanentStorageDate"/> – data trwałego zapisu faktury w repozytorium KSeF.</item>
+        /// </list>
+        /// </remarks>
+        /// <param name="ksefNumber">Numer KSeF faktury</param>
+        /// <param name="accessToken">Access token</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>Faktura w formie XML wraz z nagłówkami odpowiedzi.</returns>
+        /// <exception cref="KsefApiException">Nieprawidłowe żądanie. (400 Bad request)</exception>
+        /// <exception cref="KsefApiException">Brak autoryzacji. (401 Unauthorized)</exception>
+        Task<RestResponse<string>> GetInvoiceWithResponseAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Zwraca listę metadanych faktur spełniające podane kryteria wyszukiwania.

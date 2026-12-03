@@ -73,7 +73,7 @@ public static class UpoUtils
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
 
-        response.TryGetHeaderSingle("x-ms-meta-hash", out string hashHeaderBase64);
+        response.TryGetHeaderSingle(KsefHeaderNames.ContentHash, out string hashHeaderBase64);
 
         return new UpoWithHash
         {
@@ -107,7 +107,7 @@ public static class UpoUtils
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
 
-        response.TryGetHeaderSingle("x-ms-meta-hash", out string hashHeaderBase64);
+        response.TryGetHeaderSingle(KsefHeaderNames.ContentHash, out string hashHeaderBase64);
 
         string xml = response.Body;
         if (string.IsNullOrWhiteSpace(xml) && fallbackFetcher is not null)

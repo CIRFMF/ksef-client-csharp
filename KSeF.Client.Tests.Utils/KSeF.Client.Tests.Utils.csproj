@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net48;net8.0;net9.0;net10.0</TargetFrameworks>
+        <TargetFrameworks>net48;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <LangVersion>12</LangVersion>
     <ImplicitUsings Condition="'$(TargetFramework)' != 'net48'">enable</ImplicitUsings>
     <Nullable Condition="'$(TargetFramework)' != 'net48'">enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PolySharp" Version="1.17.0" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- .NET Framework 4.8 reference assemblies (cross-platform build) -->

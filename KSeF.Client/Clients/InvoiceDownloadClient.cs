@@ -13,7 +13,14 @@ public class InvoiceDownloadClient(IRestClient restClient, IRouteBuilder routeBu
     : ClientBase(restClient, routeBuilder), IInvoiceDownloadClient
 {
     /// <inheritdoc />
-    public Task<string> GetInvoiceAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
+    public async Task<string> GetInvoiceAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
+    {
+        RestResponse<string> response = await GetInvoiceWithResponseAsync(ksefNumber, accessToken, cancellationToken).ConfigureAwait(false);
+        return response.Body;
+    }
+
+    /// <inheritdoc />
+    public Task<RestResponse<string>> GetInvoiceWithResponseAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNullOrWhiteSpace(ksefNumber);
         Guard.ThrowIfNullOrWhiteSpace(accessToken);
@@ -25,7 +32,7 @@ public class InvoiceDownloadClient(IRestClient restClient, IRouteBuilder routeBu
             ["Accept"] = "application/xml"
         };
 
-        return ExecuteAsync<string>(endpoint, HttpMethod.Get, accessToken, headers, cancellationToken);
+        return ExecuteWithResponseAsync<string>(endpoint, HttpMethod.Get, accessToken, headers, cancellationToken);
     }
 
     /// <inheritdoc />

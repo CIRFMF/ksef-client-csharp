@@ -26,6 +26,16 @@ public class CertificateClient(IRestClient restClient, IRouteBuilder routeBuilde
     }
 
     /// <inheritdoc />
+    public Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+        Guard.ThrowIfNullOrWhiteSpace(contextIdentifierValue);
+
+        string endpoint = $"{Routes.Certificates.EnrollmentData}?contextIdentifierType={contextIdentifierType}&contextIdentifierValue={Uri.EscapeDataString(contextIdentifierValue)}";
+        return ExecuteAsync<CertificateEnrollmentsInfoResponse>(endpoint, HttpMethod.Get, accessToken, cancellationToken);
+    }
+
+    /// <inheritdoc />
     public Task<CertificateEnrollmentResponse> SendCertificateEnrollmentAsync(SendCertificateEnrollmentRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNull(requestPayload);

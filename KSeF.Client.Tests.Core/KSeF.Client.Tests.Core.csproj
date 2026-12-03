@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net48;net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net48;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<LangVersion>12</LangVersion>
 		<ImplicitUsings Condition="'$(TargetFramework)' != 'net48'">enable</ImplicitUsings>
 		<Nullable Condition="'$(TargetFramework)' != 'net48'">enable</Nullable>
@@ -20,12 +20,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="coverlet.collector" Version="10.1.0">
+		<PackageReference Include="coverlet.collector" Version="10.1.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
-		<PackageReference Include="PolySharp" Version="1.17.0" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
 		<PackageReference Include="xunit" Version="2.9.3" />
 		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
@@ -37,23 +38,7 @@
 	<!-- .NET Framework 4.8 reference assemblies (cross-platform build) -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net48'">
 		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.14" />
-	</ItemGroup>
-
-	<!-- NET 8 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
-	</ItemGroup>
-
-	<!-- NET 9 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
-	</ItemGroup>
-
-	<!-- NET 10 -->
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

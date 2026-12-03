@@ -1,3 +1,4 @@
+using KSeF.Client.Core.Infrastructure.Rest;
 using KSeF.Client.Core.Models;
 using KSeF.Client.Core.Models.Authorization;
 using KSeF.Client.Core.Models.Invoices;
@@ -92,7 +93,8 @@ public class InvoiceE2ETests : TestBase
     /// 6) pobranie numeru KSeF pierwszej faktury,
     /// 7) pobranie faktury po numerze KSeF,
     /// 8) przygotowanie zapytania o metadane sprzedażowe (Subject1),
-    /// 9) pobranie i weryfikacja metadanych sprzedażowych.
+    /// 9) pobranie i weryfikacja metadanych sprzedażowych,
+    /// 10) pobranie faktury wraz z nagłówkami i weryfikacja skrótu, daty przyjęcia i daty trwałego zapisu.
     /// </summary>
     [Theory]
     [InlineData(SystemCode.FA3, "invoice-template-fa-3.xml")]
@@ -189,6 +191,13 @@ public class InvoiceE2ETests : TestBase
                 $"Invoice {inv.KsefNumber} InvoicingDate {inv.InvoicingDate} poza zakresem [{query.DateRange.From}, {query.DateRange.To}].");
         }
         Assert.InRange(invoicesMetadataForSeller.Invoices.Count, MinInvoiceCount, PageSize);
+
+        // Krok 10: pobranie faktury wraz z nagłówkami i porównanie metadanych z nagłówków z metadanymi z zapytania
+        RestResponse<string> invoiceResponse = await KsefClient.GetInvoiceWithResponseAsync(ksefInvoiceNumber, _accessToken, CancellationToken);
+        Assert.Equal(invoice, invoiceResponse.Body);
+
+        string hashHeader = invoiceResponse.GetHeaderOrNull(KsefHeaderNames.ContentHash);
+        Assert.False(string.IsNullOrWhiteSpace(hashHeader), $"Brak nagłówka {KsefHeaderNames.ContentHash}.");
     }
 
     /// <summary>

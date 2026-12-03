@@ -7,6 +7,7 @@ using KSeF.Client.Core.Models.Authorization;
 using KSeF.Client.Core.Models.Authorization.Rev2;
 using KSeF.Client.Core.Models.Certificates;
 using KSeF.Client.Core.Models.CollectiveIdentifiers;
+using KSeF.Client.Core.Models.InternalIds;
 using KSeF.Client.Core.Models.Invoices;
 using KSeF.Client.Core.Models.Peppol;
 using KSeF.Client.Core.Models.Permissions;
@@ -433,6 +434,13 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
     /// <inheritdoc />
     public async Task<string> GetInvoiceAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
     {
+        RestResponse<string> response = await GetInvoiceWithResponseAsync(ksefNumber, accessToken, cancellationToken).ConfigureAwait(false);
+        return response.Body;
+    }
+
+    /// <inheritdoc />
+    public async Task<RestResponse<string>> GetInvoiceWithResponseAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
+    {
         Guard.ThrowIfNullOrWhiteSpace(ksefNumber);
         Guard.ThrowIfNullOrWhiteSpace(accessToken);
 
@@ -442,7 +450,7 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
 
         string url = urlBuilder.ToString();
 
-        return await restClient.SendAsync<string, object>(HttpMethod.Get, url, default, accessToken, RestClient.XmlContentType, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return await restClient.SendWithHeadersAsync<string, object>(HttpMethod.Get, url, default, accessToken, RestClient.XmlContentType, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -818,6 +826,20 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
 
 
     /// <inheritdoc />
+    public async Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+        Guard.ThrowIfNullOrWhiteSpace(contextIdentifierValue);
+
+        return await restClient.SendAsync<CertificateEnrollmentsInfoResponse, object>(HttpMethod.Get,
+                                                                                      $"/v2/certificates/enrollments/data?contextIdentifierType={contextIdentifierType}&contextIdentifierValue={Uri.EscapeDataString(contextIdentifierValue)}",
+                                                                                      default,
+                                                                                      accessToken,
+                                                                                      RestClient.DefaultContentType,
+                                                                                      cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<CertificateEnrollmentResponse> SendCertificateEnrollmentAsync(SendCertificateEnrollmentRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNull(requestPayload);
@@ -899,7 +921,6 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
     }
 
     /// <inheritdoc />
-    [Obsolete("Operacja POST /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GenerateKsefTokenRev2Async.")]
     public async Task<KsefTokenResponse> GenerateKsefTokenAsync(KsefTokenRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNull(requestPayload);
@@ -914,7 +935,6 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
     }
 
     /// <inheritdoc />
-    [Obsolete("Operacja GET /tokens jest przestarzała i zostanie wyłączona 30.09.2027. Użyj QueryKsefTokensRev2Async.")]
     public async Task<QueryKsefTokensResponse> QueryKsefTokensAsync(
     string accessToken,
     ICollection<AuthenticationKsefTokenStatus> statuses = null,
@@ -984,7 +1004,6 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
 
 
     /// <inheritdoc />
-    [Obsolete("Operacja GET /tokens/{referenceNumber} jest przestarzała i zostanie wyłączona 30.09.2027. Użyj GetKsefTokenRev2Async.")]
     public async Task<AuthenticationKsefToken> GetKsefTokenAsync(string tokenReferenceNumber, string accessToken, CancellationToken cancellationToken = default)
     {
         Guard.ThrowIfNullOrWhiteSpace(tokenReferenceNumber);
@@ -1088,6 +1107,19 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
                                    accessToken,
                                    RestClient.DefaultContentType,
                                    cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<KsefTokenLimitsResponse> GetKsefTokenLimitsAsync(string accessToken, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+
+        return await restClient.SendAsync<KsefTokenLimitsResponse, string>(HttpMethod.Get,
+                                                                           "/v2/tokens/limits",
+                                                                           default,
+                                                                           accessToken,
+                                                                           RestClient.DefaultContentType,
+                                                                           cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -1331,6 +1363,57 @@ public class KSeFClient(IRestClient restClient) : IKSeFClient
             cancellationToken).ConfigureAwait(false);
     }
 
+    /// <inheritdoc />
+    public async Task CreateInternalIdAsync(CreateInternalIdRequest request, string accessToken, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNull(request);
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
 
+        await restClient.SendAsync(HttpMethod.Post,
+                                   "/v2/internal-ids",
+                                   request,
+                                   accessToken,
+                                   RestClient.DefaultContentType,
+                                   cancellationToken).ConfigureAwait(false);
+    }
 
+    /// <inheritdoc />
+    public async Task UpdateInternalIdAsync(string internalId, UpdateInternalIdRequest request, string accessToken, CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(internalId);
+        Guard.ThrowIfNull(request);
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+
+        await restClient.SendAsync(HttpMethod.Post,
+                                   $"/v2/internal-ids/{Uri.EscapeDataString(internalId)}",
+                                   request,
+                                   accessToken,
+                                   RestClient.DefaultContentType,
+                                   cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<QueryInternalIdsResponse> QueryInternalIdsAsync(
+        QueryInternalIdsRequest request,
+        string accessToken,
+        int? pageSize = null,
+        string continuationToken = null,
+        CancellationToken cancellationToken = default)
+    {
+        Guard.ThrowIfNullOrWhiteSpace(accessToken);
+
+        StringBuilder urlBuilder = new("/v2/internal-ids/query");
+        PaginationHelper.AppendPagination(null, pageSize, urlBuilder);
+
+        return await restClient.SendAsync<QueryInternalIdsResponse, QueryInternalIdsRequest>(
+            HttpMethod.Post,
+            urlBuilder.ToString(),
+            request ?? new QueryInternalIdsRequest(),
+            accessToken,
+            RestClient.DefaultContentType,
+            !string.IsNullOrWhiteSpace(continuationToken)
+                ? new Dictionary<string, string> { { "x-continuation-token", Regex.Unescape(continuationToken) } }
+                : null,
+            cancellationToken).ConfigureAwait(false);
+    }
 }

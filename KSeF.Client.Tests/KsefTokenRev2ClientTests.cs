@@ -14,7 +14,8 @@ namespace KSeF.Client.Tests;
 
 /// <summary>
 /// Testy jednostkowe obsługi tokenów KSeF w kontrakcie Rev2:
-/// POST/GET /tokens/rev2, GET /tokens/rev2/{referenceNumber} oraz POST /tokens/{referenceNumber}/approve.
+/// POST/GET /tokens/rev2, GET /tokens/rev2/{referenceNumber}, POST /tokens/{referenceNumber}/approve
+/// oraz GET /tokens/limits.
 /// Każdy scenariusz jest uruchamiany dla <see cref="KsefTokenClient"/> oraz <see cref="KSeFClient"/>.
 /// </summary>
 public class KsefTokenRev2ClientTests
@@ -250,6 +251,22 @@ public class KsefTokenRev2ClientTests
         KsefApiException exception = await Assert.ThrowsAsync<KsefApiException>(() => client.GetKsefTokenRev2Async("ref", AccessToken));
 
         Assert.Equal(HttpStatusCode.Gone, exception.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(ClientKind.KsefTokenClient)]
+    [InlineData(ClientKind.KSeFClient)]
+    public async Task GetKsefTokenLimitsAsync_SendsGetToLimitsAndMapsResponse(ClientKind kind)
+    {
+        CapturingHandler handler = new(HttpStatusCode.OK, """{ "remaining": 88, "limit": 100 }""");
+        IKsefTokenClient client = CreateClient(kind, handler);
+
+        KsefTokenLimitsResponse limits = await client.GetKsefTokenLimitsAsync(AccessToken);
+
+        Assert.Equal(HttpMethod.Get, handler.Method);
+        Assert.Equal("/v2/tokens/limits", handler.PathAndQuery);
+        Assert.Equal(88, limits.Remaining);
+        Assert.Equal(100, limits.Limit);
     }
 
     private static IKsefTokenClient CreateClient(ClientKind kind, CapturingHandler handler)

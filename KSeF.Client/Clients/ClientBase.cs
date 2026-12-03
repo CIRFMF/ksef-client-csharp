@@ -145,6 +145,26 @@ public abstract class ClientBase(IRestClient restClient, IRouteBuilder routeBuil
         return restClient.ExecuteAsync<TResponse, TRequest>(requestPayload, cancellationToken);
     }
 
+    /// <summary>
+    /// Wykonuje żądanie bez treści i zwraca odpowiedź wraz z nagłówkami.
+    /// </summary>
+    protected virtual Task<RestResponse<TResponse>> ExecuteWithResponseAsync<TResponse>(string relativeEndpoint, HttpMethod httpMethod, string accessToken, IDictionary<string, string> additionalHeaders, CancellationToken cancellationToken)
+    {
+        string path = routeBuilder.Build(relativeEndpoint);
+
+        Dictionary<string, string> headers = additionalHeaders is null
+            ? null
+            : new Dictionary<string, string>(additionalHeaders);
+
+        return restClient.SendWithHeadersAsync<TResponse, object>(
+            httpMethod,
+            path,
+            requestBody: null,
+            token: accessToken,
+            additionalHeaders: headers,
+            cancellationToken: cancellationToken);
+    }
+
     protected virtual Task<TResponse> ExecuteAsync<TResponse>(Uri absoluteUri, HttpMethod httpMethod, CancellationToken cancellationToken)
     {
         Guard.ThrowIfNull(absoluteUri);

@@ -22,6 +22,6 @@ public sealed class ResponseHeaderObservationOptions
     /// </summary>
     public ISet<string> HeaderNames { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
-        "X-System-Warning"
+        KsefHeaderNames.SystemWarning
     };
 }

@@ -1,3 +1,4 @@
+using KSeF.Client.Core.Infrastructure.Rest;
 using KSeF.Client.Core.Models;
 using KSeF.Client.Core.Models.Sessions.ActiveSessions;
 using KSeF.Client.Core.Models.Sessions.ActiveSessions.Rev2;
@@ -5,6 +6,7 @@ using KSeF.Client.Core.Models.Authorization;
 using KSeF.Client.Core.Models.Authorization.Rev2;
 using KSeF.Client.Core.Models.Certificates;
 using KSeF.Client.Core.Models.CollectiveIdentifiers;
+using KSeF.Client.Core.Models.InternalIds;
 using KSeF.Client.Core.Models.Invoices;
 using KSeF.Client.Core.Models.Peppol;
 using KSeF.Client.Core.Models.Permissions;
@@ -80,6 +82,8 @@ internal sealed partial class FakeOnlineSessionKsefClient
     public Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 
+    public Task<CertificateEnrollmentsInfoResponse> GetCertificateEnrollmentDataAsync(string accessToken, CertificateContextIdentifierType contextIdentifierType, string contextIdentifierValue, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
 
     public Task<CertificateEnrollmentResponse> SendCertificateEnrollmentAsync(SendCertificateEnrollmentRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
@@ -108,8 +112,14 @@ internal sealed partial class FakeOnlineSessionKsefClient
     public Task<CollectiveIdentifierInvoicesQueryResponse> GetCollectiveIdentifierInvoicesAsync(CollectiveIdentifierInvoicesQueryRequest request, string accessToken, string continuationToken = null, int? pageSize = null, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 
+    public Task CreateInternalIdAsync(CreateInternalIdRequest request, string accessToken, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
 
+    public Task UpdateInternalIdAsync(string internalId, UpdateInternalIdRequest request, string accessToken, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
 
+    public Task<QueryInternalIdsResponse> QueryInternalIdsAsync(QueryInternalIdsRequest request, string accessToken, int? pageSize = null, string continuationToken = null, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
 
     public Task<OperationResponse> GrantsPermissionPersonAsync(GrantPermissionsPersonRequest requestPayload, string accessToken, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
@@ -133,6 +143,9 @@ internal sealed partial class FakeOnlineSessionKsefClient
         => throw new NotSupportedException();
 
     public Task<string> GetInvoiceAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
+
+    public Task<RestResponse<string>> GetInvoiceWithResponseAsync(string ksefNumber, string accessToken, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 
     public Task<PagedInvoiceResponse> QueryInvoiceMetadataAsync(InvoiceQueryFilters requestPayload, string accessToken, int? pageOffset = null, int? pageSize = null, SortOrder sortOrder = SortOrder.Asc, CancellationToken cancellationToken = default)
@@ -169,6 +182,9 @@ internal sealed partial class FakeOnlineSessionKsefClient
         => throw new NotSupportedException();
 
     public Task ApproveKsefTokenAsync(string tokenReferenceNumber, string accessToken, CancellationToken cancellationToken = default)
+        => throw new NotSupportedException();
+
+    public Task<KsefTokenLimitsResponse> GetKsefTokenLimitsAsync(string accessToken, CancellationToken cancellationToken = default)
         => throw new NotSupportedException();
 
     public Task<QueryPeppolProvidersResponse> QueryPeppolProvidersAsync(string accessToken, int? pageOffset = null, int? pageSize = null, CancellationToken cancellationToken = default)

@@ -20,5 +20,6 @@ namespace KSeF.Client.Core.Models.Certificates
         public DateTimeOffset ValidTo { get; set; }
         public DateTimeOffset? LastUseDate { get; set; }
         public DateTimeOffset RequestDate { get; set; }
+        public CertificateContextIdentifier ContextIdentifier { get; set; }
     }
 }

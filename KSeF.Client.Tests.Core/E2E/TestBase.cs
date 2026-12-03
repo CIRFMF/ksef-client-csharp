@@ -35,6 +35,7 @@ public abstract class TestBase : IDisposable
     protected ITestDataClient TestDataClient => Get<ITestDataClient>();
 
     protected ICollectiveIdentifiersClient CollectiveIdentifiersClient => Get<ICollectiveIdentifiersClient>();
+    protected IInternalIdsClient InternalIdsClient => Get<IInternalIdsClient>();
     protected IPersonTokenService TokenService => Get<IPersonTokenService>();
     protected ICryptographyService CryptographyService => Get<ICryptographyService>();
     protected IRestClient RestClient => Get<IRestClient>();
