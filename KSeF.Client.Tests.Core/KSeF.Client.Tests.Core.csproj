@@ -24,7 +24,7 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
@@ -38,7 +38,7 @@
 	<!-- .NET Framework 4.8 reference assemblies (cross-platform build) -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net48'">
 		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
 	</ItemGroup>
 
 	<ItemGroup>

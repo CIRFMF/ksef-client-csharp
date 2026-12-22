@@ -9,9 +9,9 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <UserSecretsId>c6451dc9-d935-45e8-a655-6f2b5ac6b2ed</UserSecretsId>
-    <UserSecretsPackageVersion>11.0.0</UserSecretsPackageVersion>
+    <UserSecretsPackageVersion>11.0.1</UserSecretsPackageVersion>
     <!-- UserSecrets 11 zawiera System.Text.Json 11, uniemożliwiający start VSTest na .NET 8 i 9. -->
-    <UserSecretsPackageVersion Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">10.0.15</UserSecretsPackageVersion>
+    <UserSecretsPackageVersion Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">10.0.16</UserSecretsPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -29,8 +29,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="$(UserSecretsPackageVersion)" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />

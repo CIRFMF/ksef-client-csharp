@@ -1,5 +1,10 @@
 # Rejestr zmian
 
+## Wersja 2.11.1
+### Bezpieczeństwo
+- Zaktualizowano zależności NuGet z `10.0.15` do `10.0.16` oraz z `11.0.0` do `11.0.1` w związku z podatnościami CVE-2026-128145 i CVE-2026-136570.
+- Podniesiono minimalną wersję pakietu `Microsoft.Bcl.Cryptography` dla .NET 10 i .NET 11.
+
 ## Wersja 2.11.0
 ### Nowe
 - `ICertificateClient.GetCertificateEnrollmentDataAsync(accessToken, contextIdentifierType, contextIdentifierValue)` (`GET /certificates/enrollments/data`): nowe przeciążenie pobierające dane do wniosku certyfikacyjnego dla wskazanego kontekstu. Dotychczasowa metoda bez kontekstu pozostaje bez zmian.
